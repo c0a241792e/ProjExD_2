@@ -77,9 +77,14 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
 #    kk_img1 = pg.transform.rotozoom(kk_img1, 0, 0.9)
 #    kk_img2 = pg.transform.flip(kk_img1, True, False)
 #    kk_dict = {
-#        ( 0,  0): rotozoom(kk_img0)
-#        (+5,  0)
+#        ( 0,  0): kk_img0,
+#        (+5,  0): kk_img1,
 #        (+5, -5)
+#        (0, -5)
+#        (-5, 0)
+#        (-5, 5)
+#        (0, 5)
+#        (5, 5)
 #    }
 
 def main():
