@@ -67,6 +67,21 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
 
     return bb_imgs, bb_accs
 
+
+# def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
+    """
+    戻り値：移動量の合計値とSUrfaceの辞書を返す
+    跳ぶ方向に従ってこうかとん画像の切り替え
+    """
+#    kk_img1 = pg.image.load("fig/3.png")
+#    kk_img1 = pg.transform.rotozoom(kk_img1, 0, 0.9)
+#    kk_img2 = pg.transform.flip(kk_img1, True, False)
+#    kk_dict = {
+#        ( 0,  0): rotozoom(kk_img0)
+#        (+5,  0)
+#        (+5, -5)
+#    }
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
