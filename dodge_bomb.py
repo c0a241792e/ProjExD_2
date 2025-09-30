@@ -31,10 +31,11 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
 def gameover(screen: pg.surface) -> None:  # 演習1.ゲームオーバー画面の関数
     """
     引数：画面Surface
+    ゲームオーバー画面の表示（5秒間）
     """
     end = pg.Surface((WIDTH, HEIGHT)) # ゲームオーバー画面用の空Surface
     end.fill((0, 0, 0))  # 画面を黒く塗りつぶす
-    end.set_alpha(100)  # 透明度を設定
+    end.set_alpha(150)  # 透明度を設定
     screen.blit(end, (0, 0))
 
     font = pg.font.Font(None, 80)  # フォントとサイズを指定
@@ -50,6 +51,21 @@ def gameover(screen: pg.surface) -> None:  # 演習1.ゲームオーバー画面
 
     pg.display.update()
     time.sleep(5)
+
+def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    """
+    戻り値：爆弾Surfaceと加速度のリスト
+    時間と共に爆弾が拡大、加速
+    """
+    bb_imgs = []
+    bb_accs = [a for a in range(1, 11)] #  加速度
+    for r in range(1, 11):
+        bb_img = pg.Surface((20*r, 20*r))
+        bb_img.set_colorkey((0, 0, 0))
+        pg.draw.circle(bb_img, (255, 0, 0), (10*r, 10*r), 10*r)
+        bb_imgs.append(bb_img)
+
+    return bb_imgs, bb_accs
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -67,6 +83,8 @@ def main():
     vx, vy = +5, +5  # 練習２：爆弾の速度
     clock = pg.time.Clock()
     tmr = 0
+
+    bb_imgs, bb_accs = init_bb_imgs()  # 拡大、加速を反映
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: 
@@ -74,7 +92,7 @@ def main():
         screen.blit(bg_img, [0, 0]) 
 
         if kk_rct.colliderect(bb_rct):
-            gameover(screen)
+            gameover(screen)  # ゲームオーバー画面の表示
             return  # ゲームオーバー
 
         key_lst = pg.key.get_pressed()
@@ -106,6 +124,11 @@ def main():
         
         tmr += 1
         clock.tick(50)
+
+        avx = vx*bb_accs[min(tmr//500, 9)]  # x軸の加速
+        avy = vy*bb_accs[min(tmr//500, 9)]  # y軸の加速
+        bb_img = bb_imgs[min(tmr//500, 9)]  # 爆弾の拡大
+        bb_rct.move_ip(avx, avy)
 
 
 if __name__ == "__main__":
